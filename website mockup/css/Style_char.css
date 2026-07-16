@@ -1,0 +1,157 @@
+/*-------------------------------------------------------------------------------------------------------------*/
+/* Профиль персонажа                                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+.Character_character, .Character_top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.Character_character {
+    height: 100%;
+    margin-bottom: 50px;
+}
+
+.Character_top {
+    background-color: #1a1e2b;
+    box-shadow: 0 0 4px 0 rgba(0,0,0,.8);
+    z-index: 11;
+}
+
+.Character_overview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 900px;
+    max-width: 100%;
+    height: 266px;
+    z-index: 1;
+}
+
+.Character_charImageWrapper {
+    display: flex;
+    align-items: flex-end;
+    position: absolute;
+    z-index: 0;
+    height: 266px;
+    width: 100%;
+    right: 0;
+}
+
+.LargeCharIcon_large {
+    background-position: 100% 100%;
+    background-size: contain;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+}
+
+.Character_data {
+    z-index: 2;
+    padding-bottom: 10px;
+    border-radius: 3px;
+}
+
+.Character_name {
+    font-size: 34px;
+    font-weight: 800;
+    color: #ccc;
+}
+
+.Character_stars {
+    display: flex;
+    margin: 4px 0 8px;
+}
+
+.Character_star {
+    width: 20px;
+    height: 20px;
+    background-image: url(../images/star.png);
+    background-size: contain;
+    pointer-events: none;
+}
+
+.Character_infoTable {
+    display: flex;
+    align-items: center;
+}
+
+.Character_rowTitle {
+    font-weight: 600;
+    margin-right: 7px;
+}
+
+.Character_rowContent {
+    margin-left: 7px;
+}
+
+.Character_charDesc {
+    z-index: 2;
+    width: 360px;
+    font-size: 14px;
+}
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+
+@media (max-width: 950px){
+    .Character_data {
+        margin-left: 15px;
+    }
+    .Character_charDesc {
+        margin-left: 15px;
+    }
+}                                                                           /* адаптив при ширине экрана 950px */
+
+@media (max-width: 750px){
+    .Character_data {
+        background-color: rgba(0,0,0,.6);
+        margin: 0 0 5px 20px;
+        padding: 0 20px 5px;
+    }
+    .Character_charDesc {
+        background-color: rgba(0,0,0,.6);
+        padding: 8px 20px;
+        margin-left: 20px;
+    }
+}                                                                           /* адаптив при ширине экрана 750px */
+
+@media (max-width: 560px){
+    .Character_top {
+        color: #fff;
+    }
+    .Character_overview {
+        align-items: center;
+    }
+    .LargeCharIcon_large {
+        opacity: 0.4;
+    }
+    .Character_data {
+        width: 100%;
+        margin: 0;
+        padding: 5px 0 0;
+        background-color: transparent;
+    }
+    .Character_name {
+        text-align: center;
+    }
+    .Character_stars {
+        justify-content: center;
+    }
+    .Character_infoTable {
+        justify-content: center;
+    }
+    .Character_rowTitle {
+        text-align: end;
+    }
+    .Character_charDesc {
+        text-align: center;
+        background-color: transparent;
+        margin-left: 0;
+    }
+}                                                                           /* адаптив при ширине экрана 560px */
+

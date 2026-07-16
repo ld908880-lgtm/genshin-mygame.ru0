@@ -1,0 +1,100 @@
+/*=============================================================================================================*/
+/*  Подвал сайта                                                                                               */
+/*=============================================================================================================*/
+
+.footer {
+    /*    margin-top: 10px;*/
+        background-color: #1e1e28;
+        padding: 50px 0 12px;
+    } /* - */
+    
+    .footer__menu {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 40px;
+    } /* - */
+    
+    .footer__menu-list {
+        max-width: 250px;
+    } /* - */
+    
+    .footer__menu-item {
+        margin-top: 10px;
+    } /* - */
+    
+    .footer__menu-title {
+        font-size: 18px;
+        color: aliceblue;
+        padding-bottom: 20px;
+    } /* - */
+    
+    .app {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 40px;
+    } /* - */
+    
+    /*.app__item {} /* - */
+    
+    /*.app__item-link {} /* - */
+    
+    .app__item-img {
+        height: 50px;
+    } /* - */
+    
+    .footer__copy {
+        max-width: 800px;
+        margin: 10px auto 30px;
+        text-align: center;
+    } /* - */
+    
+    /*.footer_copy-text {} /* - */
+    
+    /*.copy__nav {} /* - */
+    
+    .copy__nav-list {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 20px;
+    } /* - */
+    
+    /*.copy__nav-item {} /* - */
+    
+    /*.copy__nav-link {} /* - */
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+    @media screen and (max-width: 780px) {
+        .footer__menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            margin-left: 40px;
+            gap: 40px;
+        }
+    }                                                                       /* адаптив при ширине экрана 780px */
+    
+    @media screen and (max-width: 490px) {
+        .footer {
+            padding: 0 0 10px;
+        }
+        .footer__menu {
+            margin-left: 0;
+            gap: 5px;
+            margin-bottom: 0;
+        }
+        .footer__menu-list {
+            margin-top: 20px;
+        }
+        .copy__nav-list {
+            gap: 10px;
+        }    
+    }                                                                       /* адаптив при ширине экрана 490px */
+
+    @media screen and (max-width: 420px) {
+        .footer__menu {
+            font-size: 12px;
+        }
+    }                                                                       /* адаптив при ширине экрана 420px */

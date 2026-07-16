@@ -1,0 +1,30 @@
+# Запрет доступа к файлам конфигурации
+<FilesMatch "^(config)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Разрешаем доступ к api/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+
+
+
+
+# Включаем модуль перезаписи URL
+RewriteEngine On
+
+# Указываем базовую папку (важно для localhost!)
+# Если сайт будет на реальном домене, замените на: RewriteBase /
+RewriteBase /genshin-mygame.ru/
+
+# 1. НЕ перезаписывать запросы к реальным файлам (картинки, CSS, JS)
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# 2. НЕ перезаписывать запросы к реальным папкам (admin, api, uploads)
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 3. ВСЕ остальные запросы перенаправлять на page.php, передавая путь как slug
+# Флаг [L] означает "последнее правило", [QSA] сохраняет другие GET-параметры, если они есть
+RewriteRule ^(.*)$ page.php?slug=$1 [L,QSA]

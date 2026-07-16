@@ -1,0 +1,811 @@
+-- Создаём БД
+CREATE DATABASE IF NOT EXISTS genshin_mygame 
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE genshin_mygame;
+
+/*================================================================================*/
+/*  СПРАВОЧНИКИ (словари)                                                         */
+/*================================================================================*/
+
+-- Стихии
+CREATE TABLE elements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) NOT NULL UNIQUE,      -- 'Anemo', 'Geo', 'Pyro'...
+    name_ru VARCHAR(50) NOT NULL,          -- 'Анемо', 'Гео', 'Пиро'...
+    icon VARCHAR(50) NOT NULL,             -- 'Element_Anemo.png'
+    sort_order INT DEFAULT 0
+) ENGINE=InnoDB;
+
+-- Регионы
+CREATE TABLE regions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(30) NOT NULL UNIQUE,      -- 'mondstadt', 'liyue'...
+    name_ru VARCHAR(50) NOT NULL,          -- 'Мондштадт', 'Ли Юэ'...
+    icon VARCHAR(50),
+    sort_order INT DEFAULT 0
+) ENGINE=InnoDB;
+
+-- Типы оружия
+CREATE TABLE weapons (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) NOT NULL UNIQUE,      -- 'Sword', 'Claymore', 'Polearm', 'Catalyst', 'Bow'
+    name_ru VARCHAR(50) NOT NULL,          -- 'Одноручный меч', 'Клеймор'...
+    icon VARCHAR(50),
+    sort_order INT DEFAULT 0
+) ENGINE=InnoDB;
+
+-- Рост (модели)
+CREATE TABLE models (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) NOT NULL UNIQUE,      -- 'Tall', 'Medium', 'Loli'
+    name_ru VARCHAR(50) NOT NULL,          -- 'Высокий', 'Средний', 'Лоли'
+    sort_order INT DEFAULT 0
+) ENGINE=InnoDB;
+
+-- Редкость
+CREATE TABLE rarities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    stars TINYINT NOT NULL UNIQUE,         -- 4, 5
+    name_ru VARCHAR(50) NOT NULL,          -- 'Эпический', 'Легендарный'
+    css_class VARCHAR(30)                  -- 'item_star4', 'item_star5'
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  ОСНОВНАЯ ТАБЛИЦА ПЕРСОНАЖЕЙ                                                   */
+/*================================================================================*/
+
+CREATE TABLE characters (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name_ru VARCHAR(100) NOT NULL,         -- 'Фишль'
+    name_en VARCHAR(100) NOT NULL UNIQUE,  -- 'Fischl' (для путей к картинкам)
+    slug VARCHAR(100) NOT NULL UNIQUE,     -- 'fischl' (для URL /characters/fischl)
+    
+    -- Связи с справочниками
+    element_id INT NOT NULL,
+    region_id INT NOT NULL,
+    weapon_id INT NOT NULL,
+    model_id INT NOT NULL,
+    rarity_id INT NOT NULL,
+    
+    sex ENUM('Муж', 'Жен') NOT NULL,
+    
+    -- Картинки
+    icon_path VARCHAR(255),                -- 'images/Character/Fischl_Icon.png'
+    full_image VARCHAR(255),
+    
+    -- Контент (для будущей страницы персонажа)
+    bio TEXT,
+    description TEXT,
+    
+    -- Мета
+    is_visible TINYINT(1) DEFAULT 1,       -- показывать ли на сайте
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    
+    -- Foreign Keys
+    FOREIGN KEY (element_id) REFERENCES elements(id) ON DELETE RESTRICT,
+    FOREIGN KEY (region_id)  REFERENCES regions(id)  ON DELETE RESTRICT,
+    FOREIGN KEY (weapon_id)  REFERENCES weapons(id)  ON DELETE RESTRICT,
+    FOREIGN KEY (model_id)   REFERENCES models(id)   ON DELETE RESTRICT,
+    FOREIGN KEY (rarity_id)  REFERENCES rarities(id) ON DELETE RESTRICT,
+    
+    INDEX idx_element (element_id),
+    INDEX idx_region (region_id),
+    INDEX idx_weapon (weapon_id),
+    INDEX idx_rarity (rarity_id),
+    INDEX idx_sex (sex)
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  ЗАПОЛНЕНИЕ ТАБЛИЦ                                                             */
+/*================================================================================*/
+
+-- Стихии
+INSERT INTO elements (code, name_ru, icon, sort_order) VALUES
+('Anemo',   'Анемо',   'Element_Anemo.png',   1),
+('Geo',     'Гео',     'Element_Geo.png',     2),
+('Electro', 'Электро', 'Element_Electro.png', 3),
+('Dendro',  'Дендро',  'Element_Dendro.png',  4),
+('Hydro',   'Гидро',   'Element_Hydro.png',   5),
+('Pyro',    'Пиро',    'Element_Pyro.png',    6),
+('Cryo',    'Крио',    'Element_Cryo.png',    7);
+
+-- Регионы
+INSERT INTO regions (code, name_ru, sort_order) VALUES
+('Mondstadt', 'Мондштадт', 1),
+('Liyue',     'Ли Юэ',     2),
+('Inazuma',   'Инадзума',  3),
+('Sumeru',    'Сумеру',    4),
+('Fontaine',  'Фонтейн',   5),
+('Natlan',    'Натлан',    6),
+('Snezhnaya', 'Снежная',   7);
+
+-- Оружие
+INSERT INTO weapons (code, name_ru, sort_order) VALUES
+('Sword',   'Одноручный меч', 1),
+('Claymore','Двуручный меч',  2),
+('Polearm', 'Копьё',          3),
+('Catalyst','Катализатор',    4),
+('Bow',     'Лук',            5);
+
+-- Рост
+INSERT INTO models (code, name_ru, sort_order) VALUES
+('Tall',   'Высокий', 1),
+('Medium', 'Средний', 2),
+('Loli',   'Лоли',    3);
+
+-- Редкость
+INSERT INTO rarities (stars, name_ru, css_class) VALUES
+(4, 'Эпический',    'item_star4'),
+(5, 'Легендарный',  'item_star5');
+
+/*================================================================================*/
+/*  ПОЛУЧИТЬ ВСЕ ПЕРСОНАЖЕЙ                                                       */
+/*================================================================================*/
+SELECT 
+    c.name_ru AS Name,
+    c.name_en AS Name_En,
+    r.stars AS Star,
+    c.sex AS Sex,
+    e.code AS Element_Icon,
+    reg.name_ru AS Region,
+    w.code AS Weapon,
+    m.code AS Model
+FROM characters c
+JOIN elements  e   ON c.element_id = e.id
+JOIN regions   reg ON c.region_id  = reg.id
+JOIN weapons   w   ON c.weapon_id  = w.id
+JOIN models    m   ON c.model_id   = m.id
+JOIN rarities  r   ON c.rarity_id  = r.id
+WHERE c.is_visible = 1
+ORDER BY c.name_ru;
+
+
+/*================================================================================*/
+/*                                                                                 */
+/*================================================================================*/
+
+USE genshin_mygame;
+
+/*================================================================================*/
+/*  ПОЛЬЗОВАТЕЛИ АДМИНКИ                                                           */
+/*================================================================================*/
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,      -- хэш пароля (password_hash)
+    name VARCHAR(100) NOT NULL,
+    role ENUM('admin', 'editor') DEFAULT 'editor',
+    is_active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_login TIMESTAMP NULL
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  ДИНАМИЧЕСКИЕ СТРАНИЦЫ + ШАБЛОНЫ                                                */
+/*================================================================================*/
+CREATE TABLE page_templates (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,        -- 'text', 'gallery', 'contacts'
+    name VARCHAR(100) NOT NULL,              -- 'Текстовая страница'
+    view_file VARCHAR(100) NOT NULL,         -- 'templates/text.php'
+    description TEXT
+) ENGINE=InnoDB;
+
+CREATE TABLE pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    template_id INT NOT NULL,
+    slug VARCHAR(100) NOT NULL UNIQUE,       -- URL: /page/about
+    title VARCHAR(200) NOT NULL,
+    content TEXT,                            -- основной текст (можно HTML)
+    meta_title VARCHAR(200),
+    meta_description VARCHAR(300),
+    is_published TINYINT(1) DEFAULT 1,
+    sort_order INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (template_id) REFERENCES page_templates(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  МЕНЮ (header и footer)                                                         */
+/*================================================================================*/
+CREATE TABLE menu_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    location ENUM('header', 'footer') NOT NULL,
+    parent_id INT DEFAULT NULL,              -- для вложенных меню
+    title VARCHAR(100) NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    icon VARCHAR(50),
+    sort_order INT DEFAULT 0,
+    is_visible TINYINT(1) DEFAULT 1,
+    FOREIGN KEY (parent_id) REFERENCES menu_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  СЛАЙДЕР ГЛАВНОЙ СТРАНИЦЫ                                                       */
+/*================================================================================*/
+CREATE TABLE slides (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200),
+    subtitle VARCHAR(300),
+    image_path VARCHAR(255) NOT NULL,        -- 'images/slides/slide1.jpg'
+    link_url VARCHAR(255),
+    sort_order INT DEFAULT 0,
+    is_active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  МЕДИА-БИБЛИОТЕКА                                                               */
+/*================================================================================*/
+CREATE TABLE media (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    filename VARCHAR(255) NOT NULL,          -- оригинальное имя
+    path VARCHAR(500) NOT NULL,              -- путь на сервере
+    mime_type VARCHAR(50) NOT NULL,          -- 'image/jpeg'
+    size INT NOT NULL,                       -- размер в байтах
+    alt_text VARCHAR(255),
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+/*================================================================================*/
+/*  НАЧАЛЬНЫЕ ДАННЫЕ                                                               */
+/*================================================================================*/
+
+-- Админ (пароль: admin123)
+INSERT INTO users (login, password_hash, name, role) VALUES
+('admin', '$2y$10$YourHashHere', 'Администратор', 'admin');
+
+-- Шаблоны страниц
+INSERT INTO page_templates (code, name, view_file, description) VALUES
+('text',     'Текстовая страница',      'templates/text.php',     'Простая страница с заголовком и текстом'),
+('gallery',  'Страница с галереей',     'templates/gallery.php',  'Текст + сетка изображений'),
+('contacts', 'Контакты',                'templates/contacts.php', 'Страница с формой обратной связи');
+
+-- Начальные пункты меню
+INSERT INTO menu_items (location, title, url, sort_order) VALUES
+('header', 'На главную',   'index.html', 1),
+('header', 'MyGame Play',  'game.html',  2),
+('footer', 'Команда',      'team.html',  1),
+('footer', 'Правила игры', 'game.html',  2);
+
+-- Пример слайда
+INSERT INTO slides (title, subtitle, image_path, link_url, sort_order) VALUES
+('Genshin ✧ MyGame', 'Угадай персонажа по описанию!', 'images/slides/slide1.jpg', 'game.html', 1);
+
+/*================================================================================*/
+/*  ДОБАВЛЕНИЕ ПОЛЯ К ТАБЛИЦЕ                                                      */
+/*================================================================================*/
+ALTER TABLE slides 
+ADD COLUMN image_mobile_path VARCHAR(255) NULL AFTER image_path;
+
+
+/*================================================================================*/
+/*  РАБОТА СО СПРАВОЧНИКАМИ                                                        */
+/*================================================================================*/
+
+USE genshin_mygame;
+
+-- Метатаблица справочников
+CREATE TABLE IF NOT EXISTS dictionaries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,        -- 'elements', 'regions', etc.
+    name VARCHAR(100) NOT NULL,              -- 'Стихии', 'Регионы'
+    table_name VARCHAR(100) NOT NULL UNIQUE, -- имя таблицы в БД
+    icon VARCHAR(50) DEFAULT 'fas fa-database', -- иконка FontAwesome
+    description TEXT,
+    is_system TINYINT(1) DEFAULT 0,          -- системные нельзя удалять
+    sort_order INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Регистрируем существующие справочники
+INSERT INTO dictionaries (code, name, table_name, icon, is_system, sort_order) VALUES
+('elements', 'Стихии',     'elements', 'fas fa-fire',        1, 1),
+('regions',  'Регионы',    'regions',  'fas fa-map',         1, 2),
+('weapons',  'Оружие',     'weapons',  'fas fa-fist-raised', 1, 3),
+('models',   'Рост',       'models',   'fas fa-ruler',       1, 4),
+('rarities', 'Редкость',   'rarities', 'fas fa-star',        1, 5);
+
+/*================================================================================*/
+/*  ДОБАВЛЕНИЕ НЕДАСТАЮЩИХ СТОЛБЦОВ В СПРАВОЧНИКИ                                 */
+/*================================================================================*/
+
+USE genshin_mygame;
+
+-- Добавляем недостающие колонки в существующие справочники
+
+-- Для таблицы rarities
+ALTER TABLE rarities 
+ADD COLUMN IF NOT EXISTS code VARCHAR(100) NULL UNIQUE AFTER id,
+ADD COLUMN IF NOT EXISTS name_ru VARCHAR(200) NULL AFTER code,
+ADD COLUMN IF NOT EXISTS icon VARCHAR(100) NULL AFTER name_ru,
+ADD COLUMN IF NOT EXISTS sort_order INT DEFAULT 0 AFTER icon;
+
+-- Для таблицы elements (если каких-то колонок нет)
+ALTER TABLE elements 
+ADD COLUMN IF NOT EXISTS name_ru VARCHAR(200) NULL AFTER code,
+ADD COLUMN IF NOT EXISTS sort_order INT DEFAULT 0 AFTER icon;
+
+-- Для таблицы regions
+ALTER TABLE regions 
+ADD COLUMN IF NOT EXISTS name_ru VARCHAR(200) NULL AFTER code,
+ADD COLUMN IF NOT EXISTS sort_order INT DEFAULT 0 AFTER icon;
+
+-- Для таблицы weapons
+ALTER TABLE weapons 
+ADD COLUMN IF NOT EXISTS name_ru VARCHAR(200) NULL AFTER code,
+ADD COLUMN IF NOT EXISTS sort_order INT DEFAULT 0 AFTER icon;
+
+-- Для таблицы models
+ALTER TABLE models 
+ADD COLUMN IF NOT EXISTS name_ru VARCHAR(200) NULL AFTER code,
+ADD COLUMN IF NOT EXISTS sort_order INT DEFAULT 0 AFTER icon;
+ADD COLUMN `icon` VARCHAR(255) DEFAULT NULL AFTER `name_ru`;
+
+/*================================================================================*/
+/* СОЗДАНИЕ ТАБЛИЦЫ МЕДИА-БИБЛИОТЕКИ                                              */
+/*================================================================================*/
+
+CREATE TABLE IF NOT EXISTS media (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    filename VARCHAR(255) NOT NULL,              -- оригинальное имя файла
+    path VARCHAR(500) NOT NULL,                  -- относительный путь (images/...)
+    mime_type VARCHAR(100) NOT NULL,             -- тип файла (image/png)
+    size INT NOT NULL,                           -- размер в байтах
+    category VARCHAR(50) DEFAULT 'other',        -- категория (sliders, characters, dictionaries, general)
+    subcategory VARCHAR(100) DEFAULT NULL,       -- подкатегория (elements, icons и т.д.)
+    alt_text VARCHAR(255) DEFAULT NULL,          -- альтернативный текст
+    uploaded_by INT DEFAULT NULL,                -- ID пользователя (из таблицы users)
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_category (category),
+    INDEX idx_uploaded_at (uploaded_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+/*================================================================================*/
+/* ОБНОВЛЕНИЕ ТАБЛИЦЫ ДЛЯ МЕНЮ                                                    */
+/*================================================================================*/
+
+-- Таблица групп меню (для футера)
+CREATE TABLE IF NOT EXISTS menu_groups (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,           -- заголовок группы (например, "Полезные ссылки")
+    location ENUM('footer') NOT NULL,      -- пока только footer
+    sort_order INT DEFAULT 0,
+    is_visible TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Добавляем поле group_id в menu_items
+ALTER TABLE menu_items 
+ADD COLUMN group_id INT DEFAULT NULL AFTER location,
+ADD FOREIGN KEY (group_id) REFERENCES menu_groups(id) ON DELETE SET NULL;
+
+-- Начальные группы для футера
+INSERT INTO menu_groups (title, location, sort_order) VALUES
+('Полезные ссылки', 'footer', 1),
+('HoYoLAB', 'footer', 2),
+('HoYoverse', 'footer', 3),
+('О нас', 'footer', 4);
+
+-- Обновляем существующие пункты, привязывая их к группам
+-- Полезные ссылки (group_id=1)
+UPDATE menu_items SET group_id=1 WHERE url IN (
+    'https://genshin-impact-map.appsample.com/?map=teyvat',
+    'https://frzyc.github.io/genshin-optimizer/#/characters',
+    'https://genshin-center.com',
+    'https://paimon.moe/'
+);
+
+-- HoYoLAB (group_id=2)
+UPDATE menu_items SET group_id=2 WHERE url LIKE '%act.hoyolab.com%';
+
+-- HoYoverse (group_id=3)
+UPDATE menu_items SET group_id=3 WHERE url LIKE '%genshin.hoyoverse.com%';
+
+-- О нас (group_id=4)
+UPDATE menu_items SET group_id=4 WHERE url='team.html';
+
+/*================================================================================*/
+/* ДОБАВЛЕНИЕ КАТЕГОРИЙ В АДМИНКЕ                                                 */
+/*================================================================================*/
+
+-- ----------------------------------------------------------------------------
+-- МЕДИА-БИБЛИОТЕКА: Полный скрипт настройки
+-- ----------------------------------------------------------------------------
+
+-- 1. Приводим collation таблиц к единому виду (utf8mb4_unicode_ci)
+ALTER TABLE `media` 
+CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+ALTER TABLE `media_categories` 
+CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 2. Создаем таблицу категорий (если не существует)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `media_categories` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `name` VARCHAR(100) NOT NULL,
+    `code` VARCHAR(50) NOT NULL UNIQUE,
+    `folder_name` VARCHAR(100) NOT NULL,
+    `description` TEXT,
+    `icon` VARCHAR(50) DEFAULT 'fas fa-folder',
+    `parent_id` INT DEFAULT NULL,
+    `sort_order` INT DEFAULT 0,
+    `is_active` TINYINT(1) DEFAULT 1,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_code` (`code`),
+    INDEX `idx_sort` (`sort_order`),
+    INDEX `idx_parent` (`parent_id`),
+    FOREIGN KEY (`parent_id`) REFERENCES `media_categories`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 3. Добавляем столбец category_id в таблицу media (если не существует)
+-- ----------------------------------------------------------------------------
+SET @sql = (
+    SELECT IF(
+        COUNT(*) = 0,
+        'ALTER TABLE `media` ADD COLUMN `category_id` INT DEFAULT NULL AFTER `id`',
+        'SELECT "Столбец category_id уже существует"'
+    )
+    FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+      AND TABLE_NAME = 'media'
+      AND COLUMN_NAME = 'category_id'
+);
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- ----------------------------------------------------------------------------
+-- 4. Добавляем внешний ключ category_id (если не существует)
+-- ----------------------------------------------------------------------------
+SET @fk_exists = (
+    SELECT COUNT(*)
+    FROM information_schema.TABLE_CONSTRAINTS
+    WHERE CONSTRAINT_SCHEMA = DATABASE()
+      AND TABLE_NAME = 'media'
+      AND CONSTRAINT_NAME = 'fk_media_category'
+);
+
+SET @sql = IF(@fk_exists = 0,
+    'ALTER TABLE `media` ADD CONSTRAINT `fk_media_category` FOREIGN KEY (`category_id`) REFERENCES `media_categories`(`id`) ON DELETE SET NULL',
+    'SELECT "Внешний ключ уже существует"'
+);
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- ----------------------------------------------------------------------------
+-- 5. Вставляем корневые категории
+-- ----------------------------------------------------------------------------
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `icon`, `sort_order`) VALUES
+('Слайдеры',    'sliders',    'slides',      'fas fa-images',      1),
+('Персонажи',   'characters', 'characters',  'fas fa-user',        2),
+('Справочники', 'dictionaries','dictionaries','fas fa-database',   3),
+('Общее',       'general',    'general',     'fas fa-folder-open', 4),
+('Артефакты',   'artifacts',  'artifacts',   'fas fa-gem',         5),
+('Оружие',      'weapons_lib','weapons',     'fas fa-khanda',      6),
+('Ресурсы',     'resources',  'resources',   'fas fa-cubes',       7)
+ON DUPLICATE KEY UPDATE 
+    `name` = VALUES(`name`),
+    `folder_name` = VALUES(`folder_name`),
+    `icon` = VALUES(`icon`);
+
+-- ----------------------------------------------------------------------------
+-- 6. Вставляем подкатегории для справочников
+-- ----------------------------------------------------------------------------
+-- Получаем ID категории "Справочники"
+SET @dict_id = (SELECT `id` FROM `media_categories` WHERE `code` = 'dictionaries' LIMIT 1);
+
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `parent_id`, `icon`, `sort_order`) VALUES
+('Стихии',   'elements', 'elements', @dict_id, 'fas fa-fire',        1),
+('Регионы',  'regions',  'regions',  @dict_id, 'fas fa-map',         2),
+('Оружие',   'weap_dict','weapons',  @dict_id, 'fas fa-fist-raised', 3),
+('Рост',     'models',   'models',   @dict_id, 'fas fa-ruler',       4),
+('Редкость', 'rarities', 'rarities', @dict_id, 'fas fa-star',        5)
+ON DUPLICATE KEY UPDATE 
+    `name` = VALUES(`name`),
+    `folder_name` = VALUES(`folder_name`),
+    `parent_id` = VALUES(`parent_id`),
+    `icon` = VALUES(`icon`);
+
+-- ----------------------------------------------------------------------------
+-- 7. Вставляем подкатегории для персонажей
+-- ----------------------------------------------------------------------------
+SET @char_id = (SELECT `id` FROM `media_categories` WHERE `code` = 'characters' LIMIT 1);
+
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `parent_id`, `icon`, `sort_order`) VALUES
+('Иконки',       'char_icons',       'icon',        @char_id, 'fas fa-id-card',   1),
+('Party Setup',  'char_party_setup', 'party_setup', @char_id, 'fas fa-users',     2)
+ON DUPLICATE KEY UPDATE 
+    `name` = VALUES(`name`),
+    `folder_name` = VALUES(`folder_name`),
+    `parent_id` = VALUES(`parent_id`),
+    `icon` = VALUES(`icon`);
+
+-- ----------------------------------------------------------------------------
+-- 8. Вставляем подкатегории для слайдеров
+-- ----------------------------------------------------------------------------
+SET @slide_id = (SELECT `id` FROM `media_categories` WHERE `code` = 'sliders' LIMIT 1);
+
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `parent_id`, `icon`, `sort_order`) VALUES
+('Десктоп', 'slides_desktop', 'desktop', @slide_id, 'fas fa-desktop', 1),
+('Мобильные','slides_mobile', 'mobile',  @slide_id, 'fas fa-mobile',  2)
+ON DUPLICATE KEY UPDATE 
+    `name` = VALUES(`name`),
+    `folder_name` = VALUES(`folder_name`),
+    `parent_id` = VALUES(`parent_id`),
+    `icon` = VALUES(`icon`);
+
+-- ----------------------------------------------------------------------------
+-- 9. Обновляем связи в таблице media (старое поле category -> category_id)
+-- ----------------------------------------------------------------------------
+UPDATE `media` m
+INNER JOIN `media_categories` mc 
+    ON m.`category` COLLATE utf8mb4_unicode_ci = mc.`code` COLLATE utf8mb4_unicode_ci
+SET m.`category_id` = mc.`id`
+WHERE m.`category_id` IS NULL;
+
+-- ----------------------------------------------------------------------------
+-- 10. Обновляем подкатегории в таблице media (старое поле subcategory)
+-- ----------------------------------------------------------------------------
+UPDATE `media` m
+INNER JOIN `media_categories` mc 
+    ON m.`subcategory` COLLATE utf8mb4_unicode_ci = mc.`code` COLLATE utf8mb4_unicode_ci
+SET m.`category_id` = mc.`id`
+WHERE m.`category_id` IS NULL;
+
+-- ----------------------------------------------------------------------------
+-- 11. Проверка результатов
+-- ----------------------------------------------------------------------------
+SELECT '=== Категории ===' AS info;
+SELECT `id`, `name`, `code`, `folder_name`, `parent_id` 
+FROM `media_categories` 
+ORDER BY `parent_id` ASC, `sort_order` ASC;
+
+SELECT '=== Связи в media ===' AS info;
+SELECT m.`id`, m.`filename`, m.`category`, m.`category_id`, mc.`name` AS category_name
+FROM `media` m
+LEFT JOIN `media_categories` mc ON m.`category_id` = mc.`id`
+LIMIT 20;
+
+SELECT '=== Готово! ===' AS info;
+
+/*================================================================================*/
+/* ИСПРАВЛЯЕМ ТАБЛИЦУ MEDIA                                                       */
+/*================================================================================*/
+
+-- ============================================
+-- 1. Отключаем проверки внешних ключей
+-- ============================================
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ============================================
+-- 2. Удаляем таблицы если существуют
+-- ============================================
+DROP TABLE IF EXISTS `media`;
+DROP TABLE IF EXISTS `media_categories`;
+
+-- ============================================
+-- 3. Включаем проверки обратно
+-- ============================================
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- ============================================
+-- 4. Создаем таблицу категорий
+-- ============================================
+CREATE TABLE `media_categories` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `name` VARCHAR(100) NOT NULL,
+    `code` VARCHAR(50) NOT NULL UNIQUE,
+    `folder_name` VARCHAR(100) NOT NULL,
+    `full_path` VARCHAR(255) DEFAULT NULL,
+    `description` TEXT,
+    `icon` VARCHAR(50) DEFAULT 'fas fa-folder',
+    `parent_id` INT DEFAULT NULL,
+    `sort_order` INT DEFAULT 0,
+    `is_active` TINYINT(1) DEFAULT 1,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_code` (`code`),
+    INDEX `idx_sort` (`sort_order`),
+    INDEX `idx_parent` (`parent_id`),
+    FOREIGN KEY (`parent_id`) REFERENCES `media_categories`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- 5. Создаем таблицу файлов
+-- ============================================
+CREATE TABLE `media` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `category_id` INT DEFAULT NULL,
+    `filename` VARCHAR(255) NOT NULL,
+    `path` VARCHAR(500) NOT NULL,
+    `mime_type` VARCHAR(100) NOT NULL,
+    `size` INT NOT NULL,
+    `category` VARCHAR(50) DEFAULT NULL,
+    `subcategory` VARCHAR(100) DEFAULT NULL,
+    `alt_text` VARCHAR(255) DEFAULT NULL,
+    `uploaded_by` INT DEFAULT NULL,
+    `uploaded_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_category` (`category_id`),
+    INDEX `idx_uploaded_at` (`uploaded_at`),
+    FOREIGN KEY (`category_id`) REFERENCES `media_categories`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- 6. Создаем корневые категории
+-- ============================================
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `full_path`, `icon`, `sort_order`) VALUES
+('Слайдеры', 'sliders', 'slides', 'slides', 'fas fa-images', 1),
+('Персонажи', 'characters', 'characters', 'characters', 'fas fa-user', 2),
+('Справочники', 'dictionaries', 'dictionaries', 'dictionaries', 'fas fa-database', 3),
+('Общее', 'general', 'general', 'general', 'fas fa-folder-open', 4);
+
+-- ============================================
+-- 7. Создаем подкатегории для слайдеров (ID=1)
+-- ============================================
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `full_path`, `parent_id`, `icon`, `sort_order`) VALUES
+('Десктоп', 'desktop', 'desktop', 'slides/desktop', 1, 'fas fa-desktop', 1),
+('Мобильные', 'mobile', 'mobile', 'slides/mobile', 1, 'fas fa-mobile-alt', 2);
+
+-- ============================================
+-- 8. Создаем подкатегории для персонажей (ID=2)
+-- ============================================
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `full_path`, `parent_id`, `icon`, `sort_order`) VALUES
+('Иконки', 'icon', 'icon', 'characters/icon', 2, 'fas fa-id-card', 1),
+('Party Setup', 'party_setup', 'party_setup', 'characters/party_setup', 2, 'fas fa-users', 2);
+
+-- ============================================
+-- 9. Создаем подкатегории для справочников (ID=3)
+-- ============================================
+INSERT INTO `media_categories` (`name`, `code`, `folder_name`, `full_path`, `parent_id`, `icon`, `sort_order`) VALUES
+('Стихии', 'elements', 'elements', 'dictionaries/elements', 3, 'fas fa-fire', 1),
+('Регионы', 'regions', 'regions', 'dictionaries/regions', 3, 'fas fa-map', 2),
+('Оружие', 'weapons', 'weapons', 'dictionaries/weapons', 3, 'fas fa-fist-raised', 3),
+('Рост', 'models', 'models', 'dictionaries/models', 3, 'fas fa-ruler', 4),
+('Редкость', 'rarities', 'rarities', 'dictionaries/rarities', 3, 'fas fa-star', 5);
+
+-- ============================================
+-- 10. Проверяем результат
+-- ============================================
+SELECT id, name, code, full_path, parent_id 
+FROM media_categories 
+ORDER BY parent_id ASC, sort_order ASC;
+
+/*================================================================================*/
+/*  Автоматически проставить категории на основе пути                             */
+/*================================================================================*/
+
+-- Обновляем category_id для файлов слайдеров (desktop)
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'desktop' LIMIT 1)
+WHERE `path` LIKE '%slides/%' AND `path` LIKE '%desktop%';
+
+-- Обновляем category_id для файлов слайдеров (mobile)
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'mobile' LIMIT 1)
+WHERE `path` LIKE '%slides/%' AND `path` LIKE '%mobile%';
+
+-- Обновляем category_id для иконок персонажей
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'icon' LIMIT 1)
+WHERE `path` LIKE '%characters/%' AND `path` LIKE '%icon%';
+
+-- Обновляем category_id для party_setup персонажей
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'party_setup' LIMIT 1)
+WHERE `path` LIKE '%characters/%' AND `path` LIKE '%party_setup%';
+
+-- Обновляем category_id для элементов (стихии)
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'elements' LIMIT 1)
+WHERE `path` LIKE '%dictionaries/elements%';
+
+-- Обновляем category_id для регионов
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'regions' LIMIT 1)
+WHERE `path` LIKE '%dictionaries/regions%';
+
+-- Обновляем category_id для оружия
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'weapons' LIMIT 1)
+WHERE `path` LIKE '%dictionaries/weapons%';
+
+-- Обновляем category_id для моделей (рост)
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'models' LIMIT 1)
+WHERE `path` LIKE '%dictionaries/models%';
+
+-- Обновляем category_id для редкости
+UPDATE `media` 
+SET `category_id` = (SELECT id FROM `media_categories` WHERE code = 'rarities' LIMIT 1)
+WHERE `path` LIKE '%dictionaries/rarities%';
+
+-- Проверяем результат
+SELECT 
+    m.id,
+    m.filename,
+    m.path,
+    mc.name as category_name,
+    mc.full_path
+FROM media m
+LEFT JOIN media_categories mc ON m.category_id = mc.id
+ORDER BY mc.name, m.filename
+LIMIT 30;
+
+/*================================================================================*/
+/* УДАЛЕНИЕ БИТЫХ ССЫЛОК                                                          */
+/*================================================================================*/
+
+-- Находим "битые" ссылки
+SELECT m.id, m.filename, m.category_id 
+FROM media m
+LEFT JOIN media_categories mc ON m.category_id = mc.id
+WHERE m.category_id IS NOT NULL AND mc.id IS NULL;
+
+-- Исправляем: сбрасываем category_id в NULL для битых ссылок
+UPDATE media 
+SET category_id = NULL 
+WHERE category_id IS NOT NULL 
+  AND category_id NOT IN (SELECT id FROM media_categories);
+
+-- Проверяем результат
+SELECT COUNT(*) as broken_links 
+FROM media 
+WHERE category_id IS NOT NULL 
+  AND category_id NOT IN (SELECT id FROM media_categories);
+
+/*================================================================================*/
+/*                                                                                */
+/*================================================================================*/
+
+-- Посмотреть деактивированные категории
+SELECT id, name, code, full_path, is_active
+FROM media_categories
+WHERE is_active = 0
+ORDER BY id;
+
+-- Посмотреть дубликаты (категории с одинаковым full_path, но разным регистром)
+SELECT LOWER(full_path) as path_lower, COUNT(*) as cnt, GROUP_CONCAT(id) as ids
+FROM media_categories
+GROUP BY LOWER(full_path)
+HAVING cnt > 1;
+
+/*================================================================================*/
+/*                                                                                */
+/*================================================================================*/
+
+-- 1. Сначала посмотрим, какие дубликаты есть
+SELECT 
+    LOWER(full_path) as path_lower,
+    GROUP_CONCAT(id ORDER BY id ASC) as all_ids,
+    MIN(id) as oldest_id,
+    MAX(id) as newest_id
+FROM media_categories
+GROUP BY LOWER(full_path)
+HAVING COUNT(*) > 1;
+
+-- 2. Для каждого дубликата: переносим файлы на старую категорию и удаляем новую
+-- Пример (замените ID на реальные из запроса выше):
+-- UPDATE media SET category_id = 2 WHERE category_id = 15;  -- переносим файлы со старой на новую
+-- DELETE FROM media_categories WHERE id = 15;  -- удаляем дубликат
+
+-- 3. Активируем все категории, которые должны быть активны
+UPDATE media_categories SET is_active = 1 WHERE is_active = 0;
+
+/*================================================================================*/
+/*                                                                                */
+/*================================================================================*/
+
+
+
+
+/*================================================================================*/
+/*                                                                                */
+/*================================================================================*/

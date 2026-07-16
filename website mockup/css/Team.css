@@ -1,0 +1,49 @@
+/*========================================================================================================*/
+/* оформление блока team */
+/*========================================================================================================*/
+
+.main__team h1{
+    font-size: 25px;
+    padding-bottom: 30px;
+} 
+
+.team__cards{
+    display: flex;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card{
+    margin: 0 40px;
+    width: 200px;
+    max-width: 245px;
+}
+
+.card-photo{
+    background: #fcc;
+    height: 125px;
+    width: 125px;
+    border-radius: 50%; /* круг*/
+    margin: 20px auto;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.card-name{
+    margin-bottom: 7px;
+}
+
+.position {
+    margin-bottom: 25px;
+}
+
+.about__position {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/

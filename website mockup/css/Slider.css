@@ -1,0 +1,118 @@
+/*=============================================================================================================*/
+/*  Слайдер                                                                                                    */
+/*=============================================================================================================*/
+
+.top {
+    height: 100%;
+    position: absolute;
+    top: -70px;
+    left: 0;
+    right: 0;
+    color: #fff;
+    text-align: center;
+    padding-top: 50px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+}
+
+.title {
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.top__link {
+    background-color: #151515;
+    padding: 23px;
+    max-width: 230px;
+    width: 100%;
+    display: inline-block;
+    text-transform: uppercase;
+    border-radius: 10px 0;
+}
+
+.slider {
+    margin-top: -70px;
+}
+
+.swiper::after{
+    content: '';
+    background: rgba(21,21,21,.3);
+    position: absolute;
+    z-index: 5;
+    left: 0; right: 0; bottom: 0; top: 0;
+}
+
+.swiper-slide {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    height: 100vh;
+}
+
+.swiper-pagination-bullet {
+    width: 100px;
+    height: 3px;
+    background-color: #151515;
+    border-radius: 0;
+    opacity: 1;
+    margin: 0 15px !important;
+}
+
+.swiper-pagination-bullet-active {
+    height: 6px;
+    background-color: #fff;
+    border-radius: 3px;
+}
+
+.swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom: 50px;
+}
+
+.showmobile {
+    display: none;
+}
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+
+@media screen and (max-width: 1100px) {
+    .slider {
+        margin-top: -54px;
+    }
+    .swiper-pagination-bullet {
+        width: 75px;
+    }
+}                                                                          /* адаптив при ширине экрана 1100px */
+
+@media screen and (max-width: 780px) {
+    .top {
+        top: -54px;  
+    }
+    .swiper-pagination-bullet {
+        width: 55px;
+    }
+}                                                                           /* адаптив при ширине экрана 780px */
+
+@media screen and (max-width: 630px) {
+    .swiper-pagination-bullet {
+        width: 35px;
+    }
+    .hidemobile {
+        visibility: hidden;
+        display: none;
+    }
+}                                                                           /* адаптив при ширине экрана 630px */
+
+@media screen and (max-width: 490px) {
+    .swiper-pagination-bullet {
+        width: 15px;
+    }
+}                                                                           /* адаптив при ширине экрана 490px */
+
+@media only screen and (min-width: 320px) and (max-width: 630px) {
+    .showmobile {
+        display: inline;
+    }
+}                                                                  /* адаптив при ширине экрана 630px на 320px */

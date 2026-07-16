@@ -1,0 +1,184 @@
+/*=============================================================================================================*/
+/*  общие настройки стилей сайта                                                                               */
+/*=============================================================================================================*/
+html {
+    box-sizing: border-box;                  /*Свойства width и height включают в себя значения полей и границ */
+    background-image: linear-gradient(to bottom right, #31394e, #1d212d, #191e33, #141829, #101321);
+    background-attachment: fixed;                                                             /* фиксируем фон */
+} /* - */  
+
+html, body {
+    height: 100%;
+}                                                                                       /* Задаем высоту сайта */
+
+*, *::after, *::before {
+    box-sizing: inherit;  /* как у родителя */
+    margin: 0;
+    padding: 0;
+}                                                                                /* обнуление опступов и полей */
+
+input, textarea {
+    border: none;
+    outline: none;
+} /* - */
+
+input:active, textarea:active {
+    outline:none;
+} /* - */
+
+:focus {
+    outline:none;
+} /* - */
+
+/* Шрифты -----------------------------------------------------------------------------------------------------*/
+.font_cur_16 {
+    font-family: 'Shantell Sans', cursive;
+    font-weight: 200;
+    font-size: 16px;
+}                                                                                                    /* курсив */
+
+.font_cur {
+    font-family: 'Shantell Sans', cursive;
+    font-weight: 200;
+    font-size: 20px;
+}  
+
+.font_h1_g20 {
+    font-weight: 600;
+    font-size: 20px;
+    color: #FFD780;
+}                                                                                    /* заголовок "Золото-20"  */
+
+.font_h1_g14 {
+    font-weight: 600;
+    font-size: 14px;
+    color: #FFD780;
+}                                                                                    /* заголовок "Золото-14"  */
+
+.font_h1_18 {
+    font-weight: 600;
+    font-size: 18px;
+}                                                                                   /* заголовок "Молочный-18" */
+
+.font_h1_16 {
+    font-weight: 600;
+    font-size: 16px;
+}                                                                                   /* заголовок "Молочный-16" */
+
+.font_h1_14 {
+    font-weight: 600;
+    font-size: 14px;
+}                                                                                   /* заголовок "Молочный-14" */
+
+/* Убираем декорации ------------------------------------------------------------------------------------------*/
+a {
+    text-decoration: none; /* убрать подчеркивание */
+    color: inherit;        /* цвет текста родителя (body) */
+}                                                                                                  /* у ссылок */
+
+ul {
+    list-style-type: none;
+}                                                                                                 /* у списков */
+
+/*li {
+    list-style: none;
+}                                                                                         /* у элементов списка*/
+
+/*=============================================================================================================*/
+/*  Тело сайта                                                                                                 */
+/*=============================================================================================================*/
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 800;                                                                          /* толщина букв */
+    font-size: 16px;                                                                          /* размер шрифта */
+    color: #CCCCCC;                                                                          /* цвет шрифта  */
+    /*background: linear-gradient(.8turn, #191e33, 75%, #262c3c);*/                        /* градиент на фоне */
+    /*background-image: linear-gradient(to bottom right, #31394e, #1d212d, #191e33, #141829, #101321);
+    background-attachment: fixed;                                                             /* фиксируем фон */
+    cursor: default;
+    overflow-y: scroll;                                             /* добавляем вертикальную полусу прокрутки */
+}                                           /* шрифт молочного цвета (16px), фон градиент, вертикальный скролл */
+
+body::-webkit-scrollbar {
+    width: 8px;                                                 /* в основном для вертикальных полос прокрутки */
+} /* ширина скролла */
+  
+body::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: #297ad6;
+} /* скролл - плашка-бегунок */
+  
+body::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+    background-color: #112;                                                              /* цвет фона скролла*/
+} /* скролл - фон */
+
+.wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+} /* - */
+
+/*=============================================================================================================*/
+/*  Scroll                                                                                                     */
+/*=============================================================================================================*/
+
+.dropdown-content {
+    display: none;
+    max-height: 120px;
+    position: absolute;
+    margin-left: 5px;
+    z-index: 10;
+    border: 1px solid rgba(56,166,194,.4);
+    background-color: #141829;
+    border-radius: 5px;
+    overflow-y: scroll;
+  }
+
+  .dropdown-content::-webkit-scrollbar {
+    width: 4px;                                                 /* в основном для вертикальных полос прокрутки */
+} /* ширина скролла */
+  
+.dropdown-content::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background-color: #297ad6;
+} /* скролл - плашка-бегунок */
+  
+.dropdown-content::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+    background-color: #112;        
+    border-radius: 2px;                                                                   /* цвет фона скролла*/
+} /* скролл - фон */
+
+   
+ .ch_item {
+    width: 516px;
+    color: #CCCCCC;
+    padding: 9px 16px;
+    border-radius: 5px;
+    display: block;
+}
+   
+.ch_item:hover {
+    background-color: rgba(56,166,194,.4);
+}
+
+/*=============================================================================================================*/
+/*  Контент сайта                                                                                              */
+/*=============================================================================================================*/
+
+.main {
+    flex-grow: 1;                   /* определяет, сколько пространства может занимать флекс внутри контейнера */
+} /* - */
+
+.container {
+    max-width: 1220px;                                                                    /* с учетом отступов */
+    margin: 0 auto;                                                    /* центрируем блок фиксированной ширины */
+    padding: 0 10px;                                                           /* отступы вычитаются из ширины */
+} /* - */
+
+.main__title-name {
+    text-align: center;
+    padding-top: 20px;
+}

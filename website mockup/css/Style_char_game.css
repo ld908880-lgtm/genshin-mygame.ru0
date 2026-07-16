@@ -1,0 +1,511 @@
+/*========================================================================================================*/
+/* оформление блока rools                                                                                 */
+/*========================================================================================================*/
+.rools__img {
+    border: 1px solid black;
+    width: 250px;
+}
+
+.rools_card{
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.rools_item {
+    display: flex;
+    align-items: center;
+}
+
+/* .rools_item p {
+    display: flex;
+} */
+
+.btn__item_r{
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(0,0,0,.4);
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    margin: 0 1px;
+    filter: brightness(30%);
+}
+
+hr {
+    border: none;
+    border-top: 3px double #7e7e7e;
+    color: #7e7e7e;
+    overflow: visible;
+    text-align: center;
+    height: 5px;
+  }
+
+/*==============================================================================================*/
+/*   контент сайта
+/*==============================================================================================*/
+
+.character_filter {
+    /*border: 1px solid red;*/
+    padding-top: 25px;
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative; 
+    flex-direction: column; 
+ }
+
+ /*--------------------------------------------------------------------------------------------------*/
+ /* строка поиска                                                                                    */
+.p_search{
+    /*border: 1px solid green;*/
+    width: 532px;
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+.CharacterFilter_option:first-child {
+    flex-grow: 1;
+}
+.CharacterFilter_option {
+    display: flex;
+    justify-content: center;
+    margin: 0 5px 5px;
+}
+.SearchInput_inputWrapper {
+    display: flex;
+    border: 1px solid rgba(56,166,194,.4);
+    border-radius: 5px;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.SearchInput_input, .SearchInput_input_Pers {
+    background-color: rgba(0,0,0,.4);
+    height: 40px;
+    width: 100%;
+    padding: 0 0 0 10px;
+    color: #ccc;
+    font-size: 18px;
+}
+
+.SearchInput_delete, .SearchInput_delete_Pers {
+    height: 40px;
+    width: 30px;
+    position: relative;
+    background-color: rgba(0,0,0,.4);
+}
+
+.SearchInput_delete:after, .SearchInput_delete_Pers:after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    content: "×";
+    font-size: 24px;
+    line-height: 41px;
+    color: #777;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn_reset{
+    height: 40px;
+    width: 160px;
+    background-color: rgba(0,0,0,.4);
+    padding: 0 0 0 15px;
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+    line-height: 39px;
+    cursor: pointer;
+}
+
+.eyes{
+  height: 200px;
+}
+
+/*--------------------------------------------------------------------------------------------------*/
+/* иконки персонажей                                                                                */
+.character_list {
+    margin: 5px;
+}
+
+.sheetData {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.sheetData a:hover {
+    color: #fff;
+    text-shadow: 0 0 6px #38a6c2;
+}
+
+.item {
+    min-width: 105px;
+    max-width: 105px;
+    min-height: 126px;
+    max-height: 126px; 
+    position: relative;
+    margin: 5px;
+}
+
+.item__bg {
+    position: absolute;
+    display: flex;
+    width: 105px;
+    height: 105px;
+    border-radius: 10px;
+}
+
+@media (hover: hover) {
+    .item:hover .item__bg {
+        filter: brightness(150%);
+    }
+}
+
+.item__icon {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 105px;
+    width: 105px;
+    overflow: hidden;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+    border-radius: 10px;
+   /* margin: 1px auto;*/
+}
+
+.container_img{
+    background-position: 50%;
+    background-size: contain;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+}
+
+.item_star5 {
+    background: linear-gradient(160deg, rgba(105, 84, 83, 0.565) 0%, rgba(161, 112, 78, 0.565) 39%, rgba(228, 171, 82, 0.565) 100%);
+}
+
+.item_star4 {
+    background: linear-gradient(160deg, rgba(89, 84, 130, 0.565) 0%, rgba(120, 102, 157, 0.565) 39%, rgba(183, 133, 201, 0.565) 100%);
+}
+
+.item_star {
+    background: linear-gradient(160deg, rgba(34, 34, 39, 0.565) 0%, rgba(133, 132, 134, 0.565) 39%, rgba(128, 123, 129, 0.565) 100%);
+}
+
+.elem {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin: 1px;
+    background-size: 30px 30px;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    border-radius: 50%;
+    /*padding: 5px;*/
+    background-color: rgba(40,40,40,.9);
+}
+
+.item__name {
+    text-align: center;
+}
+
+/*--------------------------------------------------------------------------------------------------*/
+/* кнопки фильтра                                                                                   */
+button p{
+    margin-bottom: 8px;
+    font-size: 45px;
+}
+.btn_group{
+    display: flex;
+    justify-content: center;
+    margin: 5px 0;
+
+}
+
+.form_ss{
+    gap: 15px;
+}
+
+.btn__item{
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(0,0,0,.4);
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    margin: 0 1px;
+    filter: brightness(30%);
+}
+
+.btn__item-active{
+   /* background-color: #38a6c2;*/
+   background-color: rgba(0,0,0,.4);
+   filter: brightness(120%);
+   border: 1px solid rgba(56,166,194,.4);
+}
+
+.btn__img{
+    width: 42px;
+    height: 42px;
+    background-size: auto 42px;
+    background-repeat: no-repeat;
+}
+
+.f_sex, .f_star, .f_model{
+    display: flex;
+}
+
+.f_region button{
+   /* font-size: 20px;*/
+    font-weight: bold;
+}
+
+.f_region .btn__item{
+    width: 42px;
+    /*border: 1px solid red;*/
+}
+
+.hide{
+    display: none;
+}
+
+/*==============================================================================================*/
+/*   аккардион на странице game
+/*==============================================================================================*/
+.accordion {
+    margin-top: 10px;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+}   
+
+.accordion-item__trigger {
+ /* background: linear-gradient(160deg, rgba(105, 84, 83, 0.565) 0%, rgba(161, 112, 78, 0.565) 39%, rgba(228, 171, 82, 0.565) 100%);*/
+    background: #1e1e28;
+    cursor: pointer;
+    height: 40px;
+    display: flex;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.accordion-item-title {
+    padding: 10px;
+    float: left;
+    margin: 0px auto;
+}
+
+.accordion-item-img {
+    width: 30px;
+    height: 30px;
+    margin: 5px 5px 0 0;
+    background-image: url(../images/General/wup.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    transform: rotate(180deg) translateZ(0px);
+}
+
+.accordion-item__content {
+    padding: 10px;
+    display: none;
+}
+
+.accordion-item__active .accordion-item__trigger {
+    color: #FFD780; /* вместо цвета сделать тень*/
+}
+
+.accordion-item__active .accordion-item-img {
+    transform: none;
+}
+
+.accordion-item__active .accordion-item__content {
+    display: block;
+}
+
+/*==============================================================================================*/
+/*   выбор загаданного персонажа на странице game
+/*==============================================================================================*/
+
+.character-party {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} /**/
+
+.character-party__icon {
+    width: 233px;
+    height: 256px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.party_setup {
+    border-radius: 5px;
+    max-height: 256px;
+    width: 233px;
+    background: no-repeat;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.character-party__list {
+    width: 256px;
+    height: 30px;
+    margin: 0px auto;
+    margin-top: 10px;
+    margin-bottom: 60px;
+}
+
+.ch-list{
+    border:1px solid gray !important;
+    width: 256px;
+    border-radius: 5px;
+    color: #CCCCCC;
+    font-size: 16px;
+    padding: 5px;
+    background: #191e33;
+    text-indent: 5px; /* отступ */
+    box-shadow: inset 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+/*==============================================================================================*/
+/*  переключатель на странице game
+/*==============================================================================================*/
+.toggle-group {
+   /* background: #efefef;*/
+    display: flex;
+    margin-bottom: 5px;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    z-index: -1;
+}
+
+.toggle-group .tgp {
+    margin-right: 10px;
+}
+
+.btn{
+    border: 1px solid #38a6c2;
+    border-radius: 5px;
+    display: inline-block;
+    padding: 5px;
+    width: 50px;
+    position: relative;
+    text-align: center;
+    transition: background 600ms ease, color 600ms ease;
+}
+
+input[type="radio"].toggle {
+    display: none;
+    & + label{
+        cursor: pointer;
+        min-width: 50px;
+        &:hover{
+            background: none;
+            color: #38a6c2;
+        }
+        &:after{
+            background: #38a6c2;
+            border-radius: 4px;
+            content: "";
+            height: 100%;
+            position: absolute;
+            top: 0;
+            transition: left 200ms cubic-bezier(0.77, 0, 0.175, 1);
+            width: 100%;
+            z-index: -1;
+        }
+    }
+    &.toggle-left + label {
+        border-right: 0;
+        &:after{
+            left: 100%
+        }
+    }
+    &.toggle-right + label{
+        /*margin-left: -5px;*/
+        &:after{
+            left: -100%;
+        }
+    }
+    &:checked + label {
+        cursor: default;
+        color: #fff;
+        transition: color 200ms;
+        &:after{
+            left: 0;
+        }
+    }
+}
+
+
+/*==============================================================================================*/
+/*  Страница персонажа
+/*==============================================================================================*/
+/* .LargeCharIcon {
+    display: flex;
+    padding-left: 30px;
+    background-color: #1a1e2b;
+    box-shadow: 0 0 4px 0 rgba(0,0,0,.8);
+    z-index: 11;
+ }
+
+.Profile{
+    background-position: 100% 100%;
+    background-size: contain; 
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+}
+
+.full-profile {
+    margin-top: 20px;
+} */
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+
+@media screen and (max-width: 1210px) {
+    .rools_card{
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media only screen and (min-width: 320px) and (max-width: 630px) {
+    .tgp{
+        font-size: 12px;
+    }
+    .p_search{
+        width: 300px;
+        margin: 20px auto;
+    }
+    .ch_item {
+        width: 285px;
+      }
+}
+/*-------------------------------------------------------------------------------------------------------------*/

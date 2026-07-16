@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Genshin &#10023; MyGame</title>
+    <!-- Подключение иконки сайта -->
+    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+    <!-- подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat&family=Cormorant+Infant:wght@300&family=Open+Sans&family=Roboto&family=Shantell+Sans:wght@300&display=swap"
+        rel="stylesheet">
+    <!-- подключение слайдера -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <!-- подключение css -->
+    <link rel="stylesheet" type="text/css" href="css/Style.css">
+</head>
+
+<body>
+    <div class="wrapper"> <!-- Обертка для всего сайта -->
+        <header class="header"> <!-- Обертка для заголовка сайта -->
+            <div class="container-header">
+                <div class="header__inner">
+                    <div class="header__burger-btn" id="burger">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <a href="#" class="logo"> <!-- Логотип сайта -->
+                        <img src="images/Logo.png" alt="Logo" class="logo__img">
+                        <div class="logo_title">MyGame</div>
+                    </a>
+                    <nav class="menu">
+                        <ul class="menu__list" id="header-menu">
+                            <li class="menu__list-item"><a href="#" class="menu__list-link">На главную</a></li>
+                            <li class="menu__list-item"><a href="game.html" class="menu__list-link">MyGame Play</a></li>
+                        </ul>
+                    </nav>
+                    <auth class="user-auth">
+                        <a href="#" class="menu__list-link">&#10023;</a>
+                    </auth>
+                </div>
+            </div>
+        </header>
+        <header_mobile id="burger2"> <!-- Обертка для заголовка мобильного сайта -->
+            <div class="bg__mobile"></div>
+            <nav_mobile class="menu__mobile">
+                <div class="Header_close"></div>
+                <ul class="menu__mobile__list" id="mobile-menu">
+                    <li class="menu__mobile__list-item"><a href="index.html" class="menu__mobile__list-link">На
+                            главную</a></li>
+                    <li class="menu__mobile__list-item"><a href="game.html" class="menu__mobile__list-link">MyGame
+                            Play</a></li>
+                </ul>
+            </nav_mobile>
+        </header_mobile>
+
+        <main class="main"> <!-- Контент сайта -->
+
+            <slider> <!-- Слайдер -->
+                <section class="top">
+                    <div class="container">
+                        <h1 class="title">Genshin &#10023; MyGame</h1>
+                        <a href="game.html" class="top__link">Play</a>
+                    </div>
+                </section>
+                <div class="slider">
+                    <div class="swiper">
+                        <div class="swiper-wrapper" id="swiper-wrapper">
+                            <!--<div class="swiper-slide hidemobile" style="background-image: url(images/slider/1_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/2_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/3_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/4_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/5_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/6_1920x768.jpg);"></div>
+                            <div class="swiper-slide hidemobile" style="background-image: url(images/slider/7_1920x768.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/11_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/12_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/13_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/14_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/15_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/16_564.jpg);"></div>
+                            <div class="swiper-slide showmobile" style="background-image: url(images/slider/17_564.jpg);"></div>-->
+
+                            <!-- Слайды подгружаются динамически из БД -->
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </slider> <!-- Конец слайдера -->
+
+            <div class="container">
+                <p></p>
+            </div>
+
+        </main>
+
+        <footer class="footer font_h1_14">
+            <div class="container">
+                <nav class="footer__menu">
+                    <!-- Меню загружается динамически из БД -->
+                </nav>
+                <ul class="app">
+                    <!--            <li class="app__item">
+                        <a href="#" class="app__item-link">
+                            <img class="app__item-img" src="images/HoYoverse_Logo.png" alt="Logo">
+                        </a>
+                    </li>
+                    <li class="app__item">
+                        <a href="#" class="app__item-link">
+                            <img class="app__item-img" src="images/Logo_game.jpg" alt="Logo" style="border-radius: 7px;">
+                        </a>
+                    </li>  -->
+                </ul>
+                <div class="footer__copy">
+                    <p class="footer_copy-text">Genshin &#10023; MyGame не сотрудничает и не поддерживается HoYoverse
+                        (miHoYo).</p>
+                    <p class="footer_copy-text">Genshin &#10023; MyGame Версия: 1.0.0</p>
+                </div>
+                <!-- <nav class="copy__nav">
+                    <ul class="copy__nav-list">
+                        <li class="copy__nav-item"><a href="#" class="copy__nav-link">Политика конфиденциальности</a></li>
+                        <li class="copy__nav-item"><a href="#" class="copy__nav-link">Карта сайта</a></li>
+                        <li class="copy__nav-item"><a href="#" class="copy__nav-link">Медиа</a></li>
+                    </ul>
+                </nav> -->
+            </div>
+        </footer>
+    </div>
+    <!-- подключение скрипта слайдера -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <!-- подключение скрипта -->
+    <script src="./Script.js"></script>
+    <script>
+</body >
+
+</html >

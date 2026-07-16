@@ -1,0 +1,1159 @@
+/*=============================================================================================================*/
+/*  общие настройки стилей сайта                                                                               */
+/*=============================================================================================================*/
+html {
+    box-sizing: border-box;                  /*Свойства width и height включают в себя значения полей и границ */
+    background-image: linear-gradient(to bottom right, #31394e, #1d212d, #191e33, #141829, #101321);
+    background-attachment: fixed;                                                             /* фиксируем фон */
+} /* - */  
+
+html, body {
+    height: 100%;
+}                                                                                       /* Задаем высоту сайта */
+
+*, *::after, *::before {
+    box-sizing: inherit;  /* как у родителя */
+    margin: 0;
+    padding: 0;
+}                                                                                /* обнуление опступов и полей */
+
+input, textarea {
+    border: none;
+    outline: none;
+} /* - */
+
+input:active, textarea:active {
+    outline:none;
+} /* - */
+
+:focus {
+    outline:none;
+} /* - */
+
+/* Шрифты -----------------------------------------------------------------------------------------------------*/
+.font_cur_16 {
+    font-family: 'Shantell Sans', cursive;
+    font-weight: 200;
+    font-size: 16px;
+}                                                                                                    /* курсив */
+
+.font_cur {
+    font-family: 'Shantell Sans', cursive;
+    font-weight: 200;
+    font-size: 20px;
+}  
+
+.font_h1_g20 {
+    font-weight: 600;
+    font-size: 20px;
+    color: #FFD780;
+}                                                                                    /* заголовок "Золото-20"  */
+
+.font_h1_g14 {
+    font-weight: 600;
+    font-size: 14px;
+    color: #FFD780;
+}                                                                                    /* заголовок "Золото-14"  */
+
+.font_h1_18 {
+    font-weight: 600;
+    font-size: 18px;
+}                                                                                   /* заголовок "Молочный-18" */
+
+.font_h1_16 {
+    font-weight: 600;
+    font-size: 16px;
+}                                                                                   /* заголовок "Молочный-16" */
+
+.font_h1_14 {
+    font-weight: 600;
+    font-size: 14px;
+}                                                                                   /* заголовок "Молочный-14" */
+
+/* Убираем декорации ------------------------------------------------------------------------------------------*/
+a {
+    text-decoration: none; /* убрать подчеркивание */
+    color: inherit;        /* цвет текста родителя (body) */
+}                                                                                                  /* у ссылок */
+
+ul {
+    list-style-type: none;
+}                                                                                                 /* у списков */
+
+/*li {
+    list-style: none;
+}                                                                                         /* у элементов списка*/
+
+/*=============================================================================================================*/
+/*  Тело сайта                                                                                                 */
+/*=============================================================================================================*/
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 800;                                                                          /* толщина букв */
+    font-size: 16px;                                                                          /* размер шрифта */
+    color: #CCCCCC;                                                                          /* цвет шрифта  */
+    /*background: linear-gradient(.8turn, #191e33, 75%, #262c3c);*/                        /* градиент на фоне */
+    /*background-image: linear-gradient(to bottom right, #31394e, #1d212d, #191e33, #141829, #101321);
+    background-attachment: fixed;                                                             /* фиксируем фон */
+    cursor: default;
+    overflow-y: scroll;                                             /* добавляем вертикальную полусу прокрутки */
+}                                           /* шрифт молочного цвета (16px), фон градиент, вертикальный скролл */
+
+body::-webkit-scrollbar {
+    width: 8px;                                                 /* в основном для вертикальных полос прокрутки */
+} /* ширина скролла */
+  
+body::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: #297ad6;
+} /* скролл - плашка-бегунок */
+  
+body::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+    background-color: #112;                                                              /* цвет фона скролла*/
+} /* скролл - фон */
+
+.wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+} /* - */
+
+/*=============================================================================================================*/
+/*  Шапка сайта                                                                                                */
+/*=============================================================================================================*/
+
+header {    
+    position: sticky;                                                                        /* фиксируем меню */
+    top: 0;
+    z-index: 10;
+}                                                                                   /* обёртка для шапки сайта */
+
+.container-header {
+    width: 100%;                                                               /* ширина сайта на всю страницу */
+    height: 70px;                                                                        /* высота шапки сайта */
+    background-color: #1e1e28;                                                      /* цвет фона шапки сайта */
+    box-shadow: 0px 8px 8px -10px #000000;                                             /* тень от блока меню */
+}                                                                                    /* стилизация шапки сайта */
+
+.container-index {
+    background-color: transparent;
+    box-shadow: none;  
+}                                                                /* стилизация шапки сайта на главной странице */
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;                /* равномерно распределяет все элементы по ширине flex-блока */
+    align-items: center;                                                           /* выравнивание по вертикали */
+}                                                                 /* расположение элементов внутри шапки сайта */
+
+.header__burger-btn {
+    display: none;
+    position: relative;
+    width: 45px;
+    height: 35px;
+    margin-left: 10px;
+    padding-top: 14px;
+    cursor: pointer;
+}                                                                           /* расположение кнопки бургер-меню */
+
+.header__burger-btn span {
+    position: absolute;
+    width: 25px;
+    height: 4px;
+    background-color: #CCCCCC;
+    left: 5px;
+}                                                                          /* стилизация элементов бургер меню */
+
+.header__burger-btn span:nth-child(1) {
+    transform: translateY(-10px);
+}                                                                         /* стилизация 1 элемента бургер меню */
+
+.header__burger-btn span:nth-child(3) {
+    transform: translateY(10px);
+}                                                                         /* стилизация 3 элемента бургер меню */
+
+.logo {
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+} /* - */
+
+.logo__img {
+    height: 60px;
+    padding-left: 10px;
+    cursor: pointer;
+} /* - */
+
+.logo_title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    margin: 45px 0 0 -115px;
+} /*  */
+
+.menu {
+    width: 100%;
+    justify-content: space-between;
+} /* - */
+
+.menu__list {
+    display: flex;
+    gap: 35px; /* расстояние между пунктами меню */
+    justify-content: center;
+} /* - */
+
+.menu__list-item {
+    max-width: 115px;
+    padding-top: 24px;
+} /* - */
+
+.menu__list-item a:hover {
+    color: #fff;
+    text-shadow: 0 0 6px #38a6c2;
+}                                                                               /* при  наведении на пункт меню*/
+
+ .menu__list-item a:after{
+    content: "";
+    display: block;
+    margin-top: 20px;
+    width: 0;    /* Длинальной линии */
+    height: 4px; /* Высота линии */
+    background-color: #ccc; /* Цвет подчеркивания при исчезании линии*/
+    transition: width 0.5s; /* Время эффекта */
+}
+.menu__list-item a:hover:after{
+    content: "";
+    width: 100%;
+    display: block;
+    padding-bottom: 4px;
+    height: 2px; /* Высота линии */
+    background-color: #38a6c2; /* Цвет подчеркивания при появлении линии*/
+    transition: width 0.5s;  /* Время эффекта */
+} 
+
+/*.menu__list-link {} /* - */
+
+.user-auth {
+    width: 100px;
+    text-align: center;
+} /* - */
+
+.user-auth a:hover {
+    color: #fff;
+    text-shadow: 0 0 6px #38a6c2;
+}  
+
+/*=============================================================================================================*/
+/*  Меню для мобильного сайта                                                                                  */
+/*=============================================================================================================*/
+
+/*.header_mobile {} /*  */
+
+.bg__mobile {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 11;
+} /* - */
+
+.bg__mobile.open {
+    opacity: 1;
+    pointer-events: all;
+} /* - */
+
+.menu__mobile {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-101%);
+    height: 100vh;
+    transition: transform .4s cubic-bezier(.23,1,.32,1);
+    background-color: #1e1e28;
+    min-width: 250px;
+    max-width: 100vw;
+    box-shadow: 0 0 4px 0 #1e1e28;
+    z-index: 12;
+} /* - */
+
+.menu__mobile.open {
+    transform: translateX(0);
+} /* - */
+
+.Header_close {
+    height: 54px;
+    width: 54px;
+    padding-left: 12px;
+} /* - */
+
+.Header_close::after {
+    right: 22px;
+    content: "×";
+    font-size: 48px;
+    line-height: 54px;
+    color: #ccc;
+    text-align: center;
+    cursor: pointer;
+    z-index: 15;
+} /* - */
+
+/*.menu__mobile__list {} /* - */
+
+.menu__mobile__list-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    border-bottom: 1px solid hsla(0,0%,78%,.1);
+} /* - */
+
+.menu__mobile__list-item:nth-child(1) {
+    border-top: 1px solid hsla(0,0%,78%,.1);
+} /* - */
+
+.menu__mobile__list-item a:hover {
+    color: #fff;
+    text-shadow: 0 0 6px #38a6c2;
+} /* - */
+
+.menu__mobile__list-link {
+    padding-left: 20px;
+    width: 100%;
+} /* - */
+
+.menu__mobile__list-link-active {
+    background-color: hsla(0,0%,78%,.1);
+    border: 0;
+} /* запрограммировать !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+
+/*=============================================================================================================*/
+/*  Контент сайта                                                                                              */
+/*=============================================================================================================*/
+
+.main {
+    flex-grow: 1;                   /* определяет, сколько пространства может занимать флекс внутри контейнера */
+} /* - */
+
+.container {
+    max-width: 1220px;                                                                    /* с учетом отступов */
+    margin: 0 auto;                                                    /* центрируем блок фиксированной ширины */
+    padding: 0 10px;                                                           /* отступы вычитаются из ширины */
+} /* - */
+
+/* - */
+
+/* - */
+
+/* - */
+
+/* Слайдер ----------------------------------------------------------------------------------------------------*/
+.top {
+    height: 100%;
+    position: absolute;
+    top: -70px;
+    left: 0;
+    right: 0;
+    color: #fff;
+    text-align: center;
+    padding-top: 50px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+}
+
+.title {
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.top__link {
+    background-color: #151515;
+    padding: 23px;
+    max-width: 230px;
+    width: 100%;
+    display: inline-block;
+    text-transform: uppercase;
+    border-radius: 10px 0;
+}
+
+.slider {
+    margin-top: -70px;
+}
+
+.swiper::after{
+    content: '';
+    background: rgba(21,21,21,.3);
+    position: absolute;
+    z-index: 5;
+    left: 0; right: 0; bottom: 0; top: 0;
+}
+
+.swiper-slide {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    height: 100vh;
+}
+
+.swiper-pagination-bullet {
+    width: 100px;
+    height: 3px;
+    background-color: #151515;
+    border-radius: 0;
+    opacity: 1;
+    margin: 0 15px !important;
+}
+
+.swiper-pagination-bullet-active {
+    height: 6px;
+    background-color: #fff;
+    border-radius: 3px;
+}
+
+.swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom: 50px;
+}
+
+.showmobile {
+    display: none;
+}
+
+/*=============================================================================================================*/
+/*  Подвал сайта                                                                                               */
+/*=============================================================================================================*/
+
+.footer {
+/*    margin-top: 10px;*/
+    background-color: #1e1e28;
+    padding: 50px 0 32px;
+} /* - */
+
+.footer__menu {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 40px;
+} /* - */
+
+.footer__menu-list {
+    max-width: 250px;
+} /* - */
+
+.footer__menu-item {
+    margin-top: 10px;
+} /* - */
+
+.footer__menu-title {
+    font-size: 18px;
+    color: aliceblue;
+    padding-bottom: 20px;
+} /* - */
+
+.app {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+} /* - */
+
+/*.app__item {} /* - */
+
+/*.app__item-link {} /* - */
+
+.app__item-img {
+    height: 50px;
+} /* - */
+
+.footer__copy {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+} /* - */
+
+/*.footer_copy-text {} /* - */
+
+/*.copy__nav {} /* - */
+
+.copy__nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+} /* - */
+
+/*.copy__nav-item {} /* - */
+
+/*.copy__nav-link {} /* - */
+
+/*========================================================================================================*/
+/* оформление блока rools */
+/*========================================================================================================*/
+.rools__img {
+    border: 1px solid black;
+    width: 250px;
+}
+
+.rools_item {
+    display: flex;
+    align-items: center;
+}
+
+/* .rools_item p {
+    display: flex;
+} */
+
+
+.btn__item_r{
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(0,0,0,.4);
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    margin: 0 1px;
+    filter: brightness(30%);
+}
+/*========================================================================================================*/
+/* оформление блока team */
+/*========================================================================================================*/
+.main__team{
+    text-align: center;
+    padding-top: 20px;
+}
+
+.main__team h1{
+    font-size: 25px;
+    padding-bottom: 30px;
+} 
+
+.team__cards{
+    display: flex;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card{
+    margin: 0 40px;
+    width: 200px;
+    max-width: 245px;
+}
+
+.card-photo{
+    background: #fcc;
+    height: 125px;
+    width: 125px;
+    border-radius: 50%; /* круг*/
+    margin: 20px auto;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.card-name{
+    margin-bottom: 7px;
+}
+
+.position {
+    margin-bottom: 25px;
+}
+
+.about__position {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/*==============================================================================================*/
+/*   контент сайта
+/*==============================================================================================*/
+
+.character_filter {
+    /*border: 1px solid red;*/
+    padding-top: 25px;
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative; 
+    flex-direction: column; 
+ }
+
+ /*--------------------------------------------------------------------------------------------------*/
+ /* строка поиска                                                                                    */
+.p_search{
+    /*border: 1px solid green;*/
+    width: 532px;
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+.CharacterFilter_option:first-child {
+    flex-grow: 1;
+}
+.CharacterFilter_option {
+    display: flex;
+    justify-content: center;
+    margin: 0 5px 5px;
+}
+.SearchInput_inputWrapper {
+    display: flex;
+    border: 1px solid rgba(56,166,194,.4);
+    border-radius: 5px;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.SearchInput_input, .SearchInput_input_Pers {
+    background-color: rgba(0,0,0,.4);
+    height: 40px;
+    width: 100%;
+    padding: 0 0 0 10px;
+    color: #ccc;
+    font-size: 18px;
+}
+
+
+
+.SearchInput_delete, .SearchInput_delete_Pers {
+    height: 40px;
+    width: 30px;
+    position: relative;
+    background-color: rgba(0,0,0,.4);
+}
+.SearchInput_delete:after, .SearchInput_delete_Pers:after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    content: "×";
+    font-size: 24px;
+    line-height: 41px;
+    color: #777;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn_reset{
+    height: 40px;
+    width: 160px;
+    background-color: rgba(0,0,0,.4);
+    padding: 0 0 0 15px;
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+    line-height: 39px;
+    cursor: pointer;
+}
+
+/*--------------------------------------------------------------------------------------------------*/
+/* иконки персонажей                                                                                */
+.character_list {
+    margin: 5px;
+}
+
+.sheetData {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.sheetData a:hover {
+    color: #fff;
+    text-shadow: 0 0 6px #38a6c2;
+}
+
+.item {
+    min-width: 105px;
+    max-width: 105px;
+    min-height: 126px;
+    max-height: 126px; 
+    position: relative;
+    margin: 5px;
+}
+
+.item__bg {
+    position: absolute;
+    display: flex;
+    width: 105px;
+    height: 105px;
+    border-radius: 10px;
+}
+
+@media (hover: hover) {
+    .item:hover .item__bg {
+        filter: brightness(150%);
+    }
+}
+
+.item__icon {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 105px;
+    width: 105px;
+    overflow: hidden;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+    border-radius: 10px;
+   /* margin: 1px auto;*/
+}
+
+.container_img{
+    background-position: 50%;
+    background-size: contain;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+}
+
+.item_star5 {
+    background: linear-gradient(160deg, rgba(105, 84, 83, 0.565) 0%, rgba(161, 112, 78, 0.565) 39%, rgba(228, 171, 82, 0.565) 100%);
+}
+
+.item_star4 {
+    background: linear-gradient(160deg, rgba(89, 84, 130, 0.565) 0%, rgba(120, 102, 157, 0.565) 39%, rgba(183, 133, 201, 0.565) 100%);
+}
+
+.item_star {
+    background: linear-gradient(160deg, rgba(34, 34, 39, 0.565) 0%, rgba(133, 132, 134, 0.565) 39%, rgba(128, 123, 129, 0.565) 100%);
+}
+
+.elem {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin: 1px;
+    background-size: 30px 30px;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    border-radius: 50%;
+    /*padding: 5px;*/
+    background-color: rgba(40,40,40,.9);
+}
+
+.item__name {
+    text-align: center;
+}
+
+/*--------------------------------------------------------------------------------------------------*/
+/* кнопки фильтра                                                                                   */
+button p{
+    margin-bottom: 8px;
+    font-size: 45px;
+}
+.btn_group{
+    display: flex;
+    justify-content: center;
+    margin: 5px 0;
+
+}
+
+.form_ss{
+    gap: 15px;
+}
+
+.btn__item{
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(0,0,0,.4);
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    margin: 0 1px;
+    filter: brightness(30%);
+}
+
+.btn__item-active{
+   /* background-color: #38a6c2;*/
+   background-color: rgba(0,0,0,.4);
+   filter: brightness(120%);
+   border: 1px solid rgba(56,166,194,.4);
+}
+
+.btn__img{
+    width: 42px;
+    height: 42px;
+    background-size: auto 42px;
+    background-repeat: no-repeat;
+}
+
+.f_sex, .f_star, .f_model{
+    display: flex;
+}
+
+.f_region button{
+   /* font-size: 20px;*/
+    font-weight: bold;
+}
+
+.f_region .btn__item{
+    width: 42px;
+    /*border: 1px solid red;*/
+}
+
+.hide{
+    display: none;
+}
+
+
+/*==============================================================================================*/
+/*   аккардион на странице game
+/*==============================================================================================*/
+.accordion {
+    margin-top: 10px;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+}   
+
+.accordion-item__trigger {
+ /* background: linear-gradient(160deg, rgba(105, 84, 83, 0.565) 0%, rgba(161, 112, 78, 0.565) 39%, rgba(228, 171, 82, 0.565) 100%);*/
+    background: #1e1e28;
+    cursor: pointer;
+    height: 40px;
+    display: flex;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.accordion-item-title {
+    padding: 10px;
+    float: left;
+    margin: 0px auto;
+}
+
+.accordion-item-img {
+    width: 30px;
+    height: 30px;
+    margin: 5px 5px 0 0;
+    background-image: url(../images/wup.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    transform: rotate(180deg) translateZ(0px);
+}
+
+.accordion-item__content {
+    padding: 20px;
+    display: none;
+}
+
+.accordion-item__active .accordion-item__trigger {
+    color: #FFD780; /* вместо цвета сделать тень*/
+}
+
+.accordion-item__active .accordion-item-img {
+    transform: none;
+}
+
+.accordion-item__active .accordion-item__content {
+    display: block;
+}
+
+/*==============================================================================================*/
+/*   выбор загаданного персонажа на странице game
+/*==============================================================================================*/
+
+.character-party {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} /**/
+
+.character-party__icon {
+    width: 233px;
+    height: 256px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.party_setup {
+    border-radius: 5px;
+    max-height: 256px;
+    width: 233px;
+    background: no-repeat;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+.character-party__list {
+   /* border: 1px solid green;*/
+    width: 256px;
+    height: 30px;
+    margin: 0px auto;
+    margin-top: 10px;
+    margin-bottom: 60px;
+}
+
+.ch-list{
+    border:1px solid gray !important;
+    width: 256px;
+    border-radius: 5px;
+    color: #CCCCCC;
+    font-size: 16px;
+    padding: 5px;
+    background: #191e33;
+    text-indent: 5px; /* отступ */
+    box-shadow: inset 0 0 4px 0 rgba(0, 0, 0, .8);
+}
+
+/*==============================================================================================*/
+/*  переключатель на странице game
+/*==============================================================================================*/
+.toggle-group {
+   /* background: #efefef;*/
+    display: flex;
+    margin-bottom: 5px;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    z-index: -1;
+}
+
+.toggle-group .tgp {
+    margin-right: 10px;
+}
+
+.btn{
+    border: 1px solid #38a6c2;
+    border-radius: 5px;
+    display: inline-block;
+    padding: 5px;
+    width: 50px;
+    position: relative;
+    text-align: center;
+    transition: background 600ms ease, color 600ms ease;
+}
+
+input[type="radio"].toggle {
+    display: none;
+    & + label{
+        cursor: pointer;
+        min-width: 50px;
+        &:hover{
+            background: none;
+            color: #38a6c2;
+        }
+        &:after{
+            background: #38a6c2;
+            border-radius: 4px;
+            content: "";
+            height: 100%;
+            position: absolute;
+            top: 0;
+            transition: left 200ms cubic-bezier(0.77, 0, 0.175, 1);
+            width: 100%;
+            z-index: -1;
+        }
+    }
+    &.toggle-left + label {
+        border-right: 0;
+        &:after{
+            left: 100%
+        }
+    }
+    &.toggle-right + label{
+        /*margin-left: -5px;*/
+        &:after{
+            left: -100%;
+        }
+    }
+    &:checked + label {
+        cursor: default;
+        color: #fff;
+        transition: color 200ms;
+        &:after{
+            left: 0;
+        }
+    }
+}
+
+/*==============================================================================================*/
+/*  
+/*==============================================================================================*/
+
+.dropdown-content {
+    display: none;
+    max-height: 120px;
+    position: absolute;
+    margin-left: 5px;
+    z-index: 10;
+    border: 1px solid rgba(56,166,194,.4);
+    background-color: #141829;
+    border-radius: 5px;
+    overflow-y: scroll;
+  }
+
+  .dropdown-content::-webkit-scrollbar {
+    width: 4px;                                                 /* в основном для вертикальных полос прокрутки */
+} /* ширина скролла */
+  
+.dropdown-content::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background-color: #297ad6;
+} /* скролл - плашка-бегунок */
+  
+.dropdown-content::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+    background-color: #112;        
+    border-radius: 2px;                                                      /* цвет фона скролла*/
+} /* скролл - фон */
+
+   
+ .ch_item {
+    width: 516px;
+    color: #CCCCCC;
+    padding: 9px 16px;
+    border-radius: 5px;
+    display: block;
+  }
+   
+ .ch_item:hover {
+    background-color: rgba(56,166,194,.4);
+  }
+
+
+
+
+
+
+
+
+/*-------------------------------------------------------------------------------------------------------------*/
+/* медиа-запросы для адаптации сайта                                                                           */
+/*-------------------------------------------------------------------------------------------------------------*/
+
+@media screen and (max-width: 1100px) {
+    .container-header {
+        height: 54px;
+    } /* уменьшаем высоту шапки сайта */
+    
+   .header__burger-btn {
+        display: block;
+    } /* отображаем кнопку бургер-меню */
+
+    .logo {
+        margin-top: 0;
+    }
+
+    .logo__img {
+        height: 44px;
+        margin-top: 0;
+    } /* изменяем размеры и положение логотипа */
+
+    .logo_title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #fff;
+        margin: 35px 0 0 -87px;
+    } /*  */
+
+    .menu {
+        display: none;
+    } /* - */
+
+    .slider {
+        margin-top: -54px;
+    }
+
+    .swiper-pagination-bullet {
+        width: 75px;
+    }
+}                                                                          /* адаптив при ширине экрана 1100px */
+
+@media screen and (max-width: 780px) {
+    .top {
+        top: -54px;
+    }
+
+    .footer__menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        margin-left: 40px;
+        gap: 40px;
+    }
+
+    .swiper-pagination-bullet {
+        width: 55px;
+    }
+}                                                                           /* адаптив при ширине экрана 780px */
+
+@media screen and (max-width: 630px) {
+    .swiper-pagination-bullet {
+        width: 35px;
+    }
+
+    .hidemobile {
+        visibility: hidden;
+        display: none;
+    }
+}                                                                           /* адаптив при ширине экрана 630px */
+
+
+@media screen and (max-width: 490px) {
+    .footer {
+        padding: 0 0 10px;
+    }
+    .footer__menu {
+        margin-left: 0;
+        gap: 5px;
+        margin-bottom: 0;
+    }
+
+    .footer__menu-list {
+        margin-top: 20px;
+    }
+
+    .copy__nav-list {
+        gap: 10px;
+    }
+
+    .swiper-pagination-bullet {
+        width: 15px;
+    }
+}                                                                           /* адаптив при ширине экрана 490px */
+
+@media screen and (max-width: 420px) {
+    .footer__menu {
+        font-size: 12px;
+    }
+}                                                                           /* адаптив при ширине экрана 420px */
+
+@media only screen and (min-width: 320px) and (max-width: 630px) {
+    .showmobile {
+        display: inline;
+    }
+
+    .tgp{
+        font-size: 12px;
+    }
+
+    .p_search{
+        width: 300px;
+        margin: 20px auto;
+    }
+
+    .ch_item {
+        width: 285px;
+      }
+}
+/*-------------------------------------------------------------------------------------------------------------*/
